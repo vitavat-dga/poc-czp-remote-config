@@ -86,9 +86,17 @@ Vite เปิดทั้งหน้าเว็บและ Server Proxy ใ�
 
 หากเปลี่ยน `VITE_FEATURE_FLAGS_PATH` ให้ Build ใหม่ก่อนรัน Preview
 
-`server/featureFlagsHandler.js` แนบ headers ฝั่งเซิร์ฟเวอร์ให้ GET ที่ `VITE_FEATURE_FLAGS_PATH`
-ผ่าน Vite dev และ preview เท่านั้น การนำ `dist` ขึ้นใช้งานจริงต้องจัดเตรียม route นี้
-บนเซิร์ฟเวอร์ที่ควบคุมสิทธิ์การเข้าถึง ไม่ใช้ Vite dev เป็น production server
+### การ Deploy บน Vercel
+
+Deploy จาก root ของโปรเจกต์ ไม่ใช่เฉพาะ `dist` เพื่อให้ Vercel สร้าง Function จาก
+`api/feature-flags.js` สำหรับ `GET /api/feature-flags` โดยใช้ `server/featureFlagsHandler.js`
+ร่วมกับ Vite dev และ preview
+
+ใน Settings → Environment Variables ตั้ง `VITE_FEATURE_FLAGS_PATH=/api/feature-flags`
+และกำหนด `CZP_BASE_URL`, `CZP_FEATURE_FLAGS_PATH`, `CZP_X_CLIENT_PLATFORM`,
+`CZP_X_OPEN_USER_ID`, `MAJOR_V1_X_API_KEY` สำหรับ environment ที่จะใช้งาน แล้ว Deploy ใหม่
+อย่าเติม `VITE_` ให้ API Key เพราะจะเปิดเผยค่าใน Browser
+หากข้อมูลไม่ใช่ข้อมูลสาธารณะ ให้จำกัดสิทธิ์เข้าถึง Deployment ก่อนเปิดใช้งาน
 
 ### การอ่านค่า Feature Flags
 
