@@ -6,9 +6,8 @@
 
 ```text
 .
-├── api/
-│   └── feature-flags.js             จุดรับคำขอฝั่งเซิร์ฟเวอร์ ใช้ค่าจาก process.env
 ├── server/
+│   ├── featureFlagsEndpoint.js      สร้างจุดรับคำขอ Feature Flags จากตัวแปรสภาพแวดล้อม
 │   └── featureFlagsHandler.js       ส่งคำขอไปยัง CZP และจัดการข้อผิดพลาด
 ├── src/
 │   ├── api/
@@ -49,7 +48,7 @@ flowchart LR
     Proxy -->|GET พร้อม Headers และ API Key| CZP["CZP API"]
 ```
 
-**`src/api/` กับ `api/` ทำงานคนละฝั่ง** โดย `src/api/` ส่งคำขอจากเบราว์เซอร์ไปยัง `VITE_FEATURE_FLAGS_PATH` เช่น `/api/feature-flags` ส่วน `api/feature-flags.js` เป็นจุดรับคำขอสำหรับระบบที่รันไฟล์นี้เป็นฟังก์ชันฝั่งเซิร์ฟเวอร์ (เช่น Vercel Serverless Function ซึ่งจะยึด path ตามชื่อไฟล์เป็น `/api/feature-flags`) เมื่อรัน `npm run dev` หรือ `npm run preview` ตัว Vite จะเรียกใช้ `server/featureFlagsHandler.js` โดยตรงผ่าน middleware
+`src/api/` ส่งคำขอจากเบราว์เซอร์ไปยัง `VITE_FEATURE_FLAGS_PATH` เช่น `/api/feature-flags` เมื่อรัน `npm run dev` หรือ `npm run preview` Vite จะเชื่อมเส้นทางนี้กับ `server/featureFlagsEndpoint.js` ซึ่งสร้าง Handler สำหรับติดต่อ CZP หากนำไฟล์ `dist` ไปให้บริการแบบเว็บสถิต ต้องตั้งค่า API ฝั่งเซิร์ฟเวอร์แยกต่างหาก
 
 เมื่อได้คำตอบกลับมา Repository จะตรวจข้อมูลและอ่าน `result.flags[key].value` จากนั้น Store จะอัปเดตสถานะให้ React แสดงผล วิธีอ่านข้อมูลมีผลต่อหน้าตัวอย่างต่างกันดังนี้
 
