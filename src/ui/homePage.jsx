@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Monitor, SlidersHorizontal } from 'lucide-react'
-import { RemoteConfigDemoPage } from './pages/RemoteConfigDemoPage.jsx'
+import { RemoteConfigDemoPage } from './pages/remoteConfigDemoPage.jsx'
 
 const pages = [
   { id: 'demo', label: 'หน้าสาธิต', icon: Monitor, component: RemoteConfigDemoPage },
